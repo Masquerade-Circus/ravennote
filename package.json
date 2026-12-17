@@ -1,0 +1,75 @@
+{
+  "name": "ferre",
+  "version": "1.0.0",
+  "private": false,
+  "description": "A fetch client for Node.js and browsers with configurable instances, request options, and plugins.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Masquerade-Circus/ferre.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Masquerade-Circus/ferre/issues"
+  },
+  "homepage": "https://github.com/Masquerade-Circus/ferre#readme",
+  "author": {
+    "name": "Masquerade Circus",
+    "url": "https://masquerade-circus.net"
+  },
+  "license": "Apache-2.0",
+  "keywords": ["http-client", "fetch", "request", "multipart", "plugins", "ssr"],
+  "type": "commonjs",
+  "sideEffects": false,
+  "main": "./dist/index.js",
+  "module": "./dist/index.mjs",
+  "unpkg": "./dist/index.min.js",
+  "types": "./dist/types/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/types/index.d.mts",
+        "default": "./dist/index.mjs"
+      },
+      "require": {
+        "types": "./dist/types/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "default": "./dist/index.mjs"
+    },
+    "./source": "./src/index.ts",
+    "./dist/index.min.js": "./dist/index.min.js"
+  },
+  "files": ["src/", "dist/", "NOTICE"],
+  "scripts": {
+    "test": "bun test",
+    "build": "bun run scripts/build.ts",
+    "prerelease": "node -e \"const { spawnSync } = require('node:child_process'); const { realpathSync } = require('node:fs'); const root = spawnSync('git', ['rev-parse', '--show-toplevel'], { encoding: 'utf8' }); if (root.status !== 0 || realpathSync(root.stdout.trimEnd()) !== realpathSync('.')) { console.error('Run release from the root of Ferre\\'s own Git repository.'); process.exit(1); }\"",
+    "release": "release-it",
+    "release-test": "npm run release -- --dry-run"
+  },
+  "engines": { "node": ">=22.0.0" },
+  "packageManager": "npm@11.16.0",
+  "dependencies": { "toolroom": "1.0.4" },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "node-web-session": "1.0.1",
+    "release-it": "21.3.0",
+    "rollup": "4.70.2",
+    "typescript": "6.0.3"
+  },
+  "publishConfig": {
+    "registry": "https://registry.npmjs.org/",
+    "access": "public",
+    "tag": "latest"
+  },
+  "release-it": {
+    "hooks": { "before:bump": "npm run build" },
+    "git": { "requireCleanWorkingDir": false },
+    "github": { "release": false },
+    "gitlab": { "release": false },
+    "npm": {
+      "publish": true,
+      "tag": "latest",
+      "publishArgs": ["--access=public", "--ignore-scripts", "--workspaces=false"]
+    }
+  }
+}
