@@ -1,21 +1,21 @@
-# Ferre
+# RavenNote
 
-Ferre is a `fetch` client for Node.js and browsers. Send a request directly with `request`, or give each API its own client with a base URL, default headers, and plugins.
+RavenNote is a `fetch` client for Node.js and browsers. Send a request directly with `request`, or give each API its own client with a base URL, default headers, and plugins.
 
 ## Quick start
 
 ```sh
-npm install ferre
+npm install ravennote
 ```
 
 ```js
-import { request } from "ferre";
+import { request } from "ravennote";
 
 const task = await request.get("https://jsonplaceholder.typicode.com/todos/1");
 console.log(task.id); // 1
 ```
 
-Ferre sends a GET to the public JSONPlaceholder example API and returns the parsed JSON. For a browser app with an API on the same origin, use a relative path such as `request.get("/api/tasks")`. To reuse the same base URL across calls, [create a client](#create-and-configure-clients).
+RavenNote sends a GET to the public JSONPlaceholder example API and returns the parsed JSON. For a browser app with an API on the same origin, use a relative path such as `request.get("/api/tasks")`. To reuse the same base URL across calls, [create a client](#create-and-configure-clients).
 
 ## Send requests
 
@@ -34,11 +34,11 @@ Use the HTTP helpers for ordinary calls. If you choose the method at runtime, ca
 
 The examples below use `api`, a client for your own task service. In a browser app that serves `/api/tasks` on the same origin, use `const api = request.new("/api")`. In Node.js, give the client your service's absolute base URL or [configure URL resolution](#resolve-urls-in-the-browser-and-nodejs).
 
-Pass options in the last argument to override request defaults for that call. Ferre merges header objects by key, with the call's values taking precedence for matching keys. Use a plain object for `headers`, with spellings such as `Accept` and `Content-Type`. Pass `null` for `data` to supply only options, for example `api.get("/tasks", null, { signal: controller.signal })` with an `AbortController`. Configure `urls` on the client because Ferre reads the initial destination from the client's URL settings.
+Pass options in the last argument to override request defaults for that call. RavenNote merges header objects by key, with the call's values taking precedence for matching keys. Use a plain object for `headers`, with spellings such as `Accept` and `Content-Type`. Pass `null` for `data` to supply only options, for example `api.get("/tasks", null, { signal: controller.signal })` with an `AbortController`. Configure `urls` on the client because RavenNote reads the initial destination from the client's URL settings.
 
 ### Send query parameters, JSON, or multipart data
 
-For GET, Ferre appends object data to any existing query string. It uses bracket notation for nested keys and array indices, such as `filter[completed]` and `tags[0]`.
+For GET, RavenNote appends object data to any existing query string. It uses bracket notation for nested keys and array indices, such as `filter[completed]` and `tags[0]`.
 
 ```js
 const tasks = await api.get("/tasks?sort=title", { page: 1, filter: { completed: false } });
@@ -46,7 +46,7 @@ const tasks = await api.get("/tasks?sort=title", { page: 1, filter: { completed:
 
 The request keeps `sort=title` and adds `page=1` and `filter[completed]=false` as query parameters.
 
-For methods that accept a body, set `Content-Type: application/json` to send an object as JSON. Without a content type containing `json`, Ferre converts ordinary object data to `FormData`, skips `null` and `undefined` fields, and sends array values as repeated fields.
+For methods that accept a body, set `Content-Type: application/json` to send an object as JSON. Without a content type containing `json`, RavenNote converts ordinary object data to `FormData`, skips `null` and `undefined` fields, and sends array values as repeated fields.
 
 ```js
 const task = await api.post(
@@ -60,11 +60,11 @@ form.append("file", new Blob(["Release notes"], { type: "text/plain" }), "notes.
 await api.post("/attachments", form);
 ```
 
-The first call sends JSON to `/tasks` and reads the created task if the endpoint returns JSON. The second sends the file as multipart data to `/attachments`. Leave `Content-Type` unset for multipart so `fetch` can supply the boundary. Ferre passes strings, `FormData`, `URLSearchParams`, `Blob`, `ArrayBuffer`, `DataView`, and `ReadableStream` through as bodies when the method and runtime support them.
+The first call sends JSON to `/tasks` and reads the created task if the endpoint returns JSON. The second sends the file as multipart data to `/attachments`. Leave `Content-Type` unset for multipart so `fetch` can supply the boundary. RavenNote passes strings, `FormData`, `URLSearchParams`, `Blob`, `ArrayBuffer`, `DataView`, and `ReadableStream` through as bodies when the method and runtime support them.
 
 ### Read the body, status, or headers
 
-Ferre chooses a response reader from the outgoing `Accept` header. The default is `application/json`. Ferre uses the first matching row, ignoring case.
+RavenNote chooses a response reader from the outgoing `Accept` header. The default is `application/json`. RavenNote uses the first matching row, ignoring case.
 
 | `Accept` contains | Successful response body |
 | --- | --- |
@@ -74,7 +74,7 @@ Ferre chooses a response reader from the outgoing `Accept` header. The default i
 | `arraybuffer` | An `ArrayBuffer` |
 | None of the above | The native `Response` |
 
-Set `resolveWithFullResponse: true` to inspect status or headers and read the body yourself. Ferre returns the native `Response` on success without decoding the body or running response hooks.
+Set `resolveWithFullResponse: true` to inspect status or headers and read the body yourself. RavenNote returns the native `Response` on success without decoding the body or running response hooks.
 
 ```js
 const response = await api.get("/tasks", null, { resolveWithFullResponse: true });
@@ -89,7 +89,7 @@ Non-OK HTTP responses reject even in full-response mode. The default error inclu
 Use `request.new(baseUrl, options?)` to set defaults for a service. Use `client.new(baseUrl, options?)` to derive a child client for a group of routes. The child inherits the parent's options, and any options you supply replace the inherited values at the top level. Both calls return a separate client. The exported `request` continues to use its own configuration.
 
 ```js
-import { request } from "ferre";
+import { request } from "ravennote";
 
 const api = request.new("/api", { headers: { "X-Client": "app" } });
 const reports = api.new("/reports");
@@ -106,11 +106,11 @@ The reports client inherits `/api` and the `X-Client` header, then appends `/rep
 
 ### Client API
 
-Import `request` from `ferre`. These methods are available on the root and on clients created with `.new()`.
+Import `request` from `ravennote`. These methods are available on the root and on clients created with `.new()`.
 
 | Signature | Behavior |
 | --- | --- |
-| `client.new(baseUrl, options?)` | Returns a new client. Supplied options replace inherited options at the top level. Ferre appends `baseUrl` to the effective `urls.base`, if present. Use `""` to keep that base without appending a suffix. |
+| `client.new(baseUrl, options?)` | Returns a new client. Supplied options replace inherited options at the top level. RavenNote appends `baseUrl` to the effective `urls.base`, if present. Use `""` to keep that base without appending a suffix. |
 | `client.setOption(key, value)` | Writes a dot-separated path and returns the client's options object. |
 | `client.setOptions(values)` | Writes each key in an object as an option path and returns the client's options object. |
 | `client.getOption(key)` | Reads one option by its dot-separated path. |
@@ -132,9 +132,9 @@ The call `reader("post", "/tasks")` rejects before sending. Changing the list af
 
 ### Resolve URLs in the browser and Node.js
 
-Ferre first joins relative request paths to `urls.base` by concatenation. For example, `.get("/tasks")` on a client with base `/api` starts with `/api/tasks`. Absolute HTTP(S) request URLs bypass this step.
+RavenNote first joins relative request paths to `urls.base` by concatenation. For example, `.get("/tasks")` on a client with base `/api` starts with `/api/tasks`. Absolute HTTP(S) request URLs bypass this step.
 
-| Environment and settings | How Ferre resolves the destination |
+| Environment and settings | How RavenNote resolves the destination |
 | --- | --- |
 | Browser | Resolves paths that are still relative against `window.location.origin`. Absolute destinations keep their origin. |
 | Node.js without `urls.node` | Expects an absolute destination, supplied directly or built from an absolute base. `urls.api` alone has no effect. |
@@ -145,7 +145,7 @@ For example, `request.new("/api", { urls: { node: nodeOrigin } })` lets `.get("/
 
 ## Add plugins
 
-Register a `RequestPlugin` to add headers, transform a body, or normalize errors. Ferre awaits hooks in registration order within each phase. A hook can update the current context in place or return a replacement context. Returning nothing keeps the current context.
+Register a `RequestPlugin` to add headers, transform a body, or normalize errors. RavenNote awaits hooks in registration order within each phase. A hook can update the current context in place or return a replacement context. Returning nothing keeps the current context.
 
 ```js
 const pluginId = api.use({
@@ -179,9 +179,9 @@ This call sends `X-Client: taskboard`. On success the plugin wraps the parsed re
 
 | Hook | Context and effect |
 | --- | --- |
-| `request(ctx)` | Receives a `RequestContext` with `method`, `url`, `data`, and `options` after the initial URL resolves. Update `url`, `data`, or `options` before Ferre serializes the data and sends it. |
-| `response(ctx)` | Receives a `ResponseContext` with the request fields, `response`, and `body`. Ferre resolves to the final `body`. |
-| `error(ctx)` | Receives an `ErrorContext` with the request fields and `error`, plus `response` and `body` when available. Ferre rejects with the final `ctx.error`. Non-OK responses and fetch failures enter this phase. Method and URL validation happen earlier. |
+| `request(ctx)` | Receives a `RequestContext` with `method`, `url`, `data`, and `options` after the initial URL resolves. Update `url`, `data`, or `options` before RavenNote serializes the data and sends it. |
+| `response(ctx)` | Receives a `ResponseContext` with the request fields, `response`, and `body`. RavenNote resolves to the final `body`. |
+| `error(ctx)` | Receives an `ErrorContext` with the request fields and `error`, plus `response` and `body` when available. RavenNote rejects with the final `ctx.error`. Non-OK responses and fetch failures enter this phase. Method and URL validation happen earlier. |
 
 `.new()` adds the parent's current plugins to the child's own registry. Adding or ejecting a plugin on the parent does not update existing children. Plugin IDs belong to the client that registered them. The registries are separate even though inherited plugin objects can share mutable state.
 
@@ -191,12 +191,12 @@ This call sends `X-Client: taskboard`. On success the plugin wraps the parsed re
 
 ### Compiled JavaScript
 
-Ferre declares Node.js `>=22.0.0` as its installation minimum. The support policy covers branches in Active LTS or Maintenance LTS, starting with the oldest branch still in LTS that meets that minimum. Check the [official Node.js release schedule](https://nodejs.org/en/about/previous-releases#release-schedule).
+RavenNote declares Node.js `>=22.0.0` as its installation minimum. The support policy covers branches in Active LTS or Maintenance LTS, starting with the oldest branch still in LTS that meets that minimum. Check the [official Node.js release schedule](https://nodejs.org/en/about/previous-releases#release-schedule).
 
 Use the named ESM import shown in the quick start in Node.js or with a browser bundler. In a CommonJS application, use `require` instead:
 
 ```js
-const { request } = require("ferre");
+const { request } = require("ravennote");
 
 console.log(request.new("/api").getOption("urls.base")); // /api
 ```
@@ -205,24 +205,24 @@ The package includes TypeScript declarations for both compiled entries. `toolroo
 
 ### Classic browser script
 
-Ferre's minified UMD build is `dist/index.min.js` and supports CommonJS and AMD loaders. On a page without either loader, load the `Toolroom` global first, then load Ferre to expose `Ferre.request`.
+RavenNote's minified UMD build is `dist/index.min.js` and supports CommonJS and AMD loaders. On a page without either loader, load the `Toolroom` global first, then load RavenNote to expose `RavenNote.request`.
 
-Serve the Ferre bundle at `./dist/index.min.js` relative to the page. With a JSON endpoint at `/api/tasks` on the same origin, the console displays the parsed task list.
+With a JSON endpoint at `/api/tasks` on the same origin, the console displays the parsed task list.
 
 ```html
 <script src="https://unpkg.com/toolroom@1.0.4/dist/index.min.js"></script>
-<script src="./dist/index.min.js"></script>
+<script src="https://unpkg.com/ravennote@1.0.0/dist/index.min.js"></script>
 <script>
-  Ferre.request.get("/api/tasks").then(console.log).catch(console.error);
+  RavenNote.request.get("/api/tasks").then(console.log).catch(console.error);
 </script>
 ```
 
 ### TypeScript source
 
-Use `ferre/source` with Bun or tooling that transpiles TypeScript dependencies. For ordinary Node.js use, import from `ferre` to load compiled JavaScript.
+Use `ravennote/source` with Bun or tooling that transpiles TypeScript dependencies. For ordinary Node.js use, import from `ravennote` to load compiled JavaScript.
 
 ```ts
-import { request, type RequestInterface } from "ferre/source";
+import { request, type RequestInterface } from "ravennote/source";
 
 const api: RequestInterface = request.new("/api");
 console.log(api.getOption("urls.base")); // /api
@@ -230,7 +230,7 @@ console.log(api.getOption("urls.base")); // /api
 
 ## Develop
 
-1. Clone the `Masquerade-Circus/ferre` repository on GitHub or clone your fork.
+1. Clone the `Masquerade-Circus/ravennote` repository on GitHub or clone your fork.
 2. From the repository root, install dependencies, build, and run the tests with Bun available:
 
    ```sh
@@ -243,6 +243,6 @@ console.log(api.getOption("urls.base")); // /api
 
 ## License and origin
 
-Ferre is licensed under Apache-2.0. See [LICENSE](LICENSE).
+RavenNote is licensed under Apache-2.0. See [LICENSE](LICENSE).
 
-Ferre is a standalone port of the Request module from [Valyrian.js](https://github.com/Masquerade-Circus/valyrian.js) by Masquerade Circus. See [NOTICE](NOTICE) for attribution and the modification notice.
+This code was extracted from the Request module (`valyrian.js/request`) of [Valyrian.js](https://github.com/Masquerade-Circus/valyrian.js) by Masquerade Circus so other frameworks and tools can use its HTTP client without the framework. See [NOTICE](NOTICE) for attribution and the modification notice.

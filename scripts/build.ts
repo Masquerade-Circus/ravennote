@@ -20,7 +20,7 @@ const bundle = await rollup({ input: "dist/index.mjs", external: options.externa
 try {
   const { output: [umd] } = await bundle.generate({
     format: "umd",
-    name: "Ferre",
+    name: "RavenNote",
     exports: "named",
     globals: { toolroom: "Toolroom" },
   });
@@ -39,4 +39,4 @@ if (types.exitCode !== 0) {
 }
 
 await copyFile("dist/types/index.d.ts", "dist/types/index.d.mts");
-console.log("Built CommonJS, ESM, minified UMD (Ferre), and TypeScript declarations.");
+console.log("Built CommonJS, ESM, minified UMD (RavenNote), and TypeScript declarations.");

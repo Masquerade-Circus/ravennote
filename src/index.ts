@@ -1,4 +1,4 @@
-/*! Modified for independent distribution as Ferre. See NOTICE. */
+/*! Modified for independent distribution as RavenNote. See NOTICE. */
 import { get, isNodeJs, isObject, isString, set } from "toolroom";
 
 interface UrlOptions {

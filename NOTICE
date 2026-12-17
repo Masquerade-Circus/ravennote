@@ -1,5 +1,5 @@
-Ferre includes code from the Request module (valyrian.js/request) of
+RavenNote includes code from the Request module (valyrian.js/request) of
 Valyrian.js by Masquerade Circus, licensed under the Apache License,
 Version 2.0. https://github.com/Masquerade-Circus/valyrian.js
 
-The Request module was modified for independent distribution as Ferre.
+The Request module was modified for independent distribution.

@@ -1,16 +1,16 @@
 {
-  "name": "ferre",
+  "name": "ravennote",
   "version": "1.0.0",
   "private": false,
   "description": "A fetch client for Node.js and browsers with configurable instances, request options, and plugins.",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Masquerade-Circus/ferre.git"
+    "url": "git+https://github.com/Masquerade-Circus/ravennote.git"
   },
   "bugs": {
-    "url": "https://github.com/Masquerade-Circus/ferre/issues"
+    "url": "https://github.com/Masquerade-Circus/ravennote/issues"
   },
-  "homepage": "https://github.com/Masquerade-Circus/ferre#readme",
+  "homepage": "https://github.com/Masquerade-Circus/ravennote#readme",
   "author": {
     "name": "Masquerade Circus",
     "url": "https://masquerade-circus.net"
@@ -42,7 +42,7 @@
   "scripts": {
     "test": "bun test",
     "build": "bun run scripts/build.ts",
-    "prerelease": "node -e \"const { spawnSync } = require('node:child_process'); const { realpathSync } = require('node:fs'); const root = spawnSync('git', ['rev-parse', '--show-toplevel'], { encoding: 'utf8' }); if (root.status !== 0 || realpathSync(root.stdout.trimEnd()) !== realpathSync('.')) { console.error('Run release from the root of Ferre\\'s own Git repository.'); process.exit(1); }\"",
+    "prerelease": "node -e \"const { spawnSync } = require('node:child_process'); const { realpathSync } = require('node:fs'); const root = spawnSync('git', ['rev-parse', '--show-toplevel'], { encoding: 'utf8' }); if (root.status !== 0 || realpathSync(root.stdout.trimEnd()) !== realpathSync('.')) { console.error('Run release from the root of the package Git repository.'); process.exit(1); }\"",
     "release": "release-it",
     "release-test": "npm run release -- --dry-run"
   },
