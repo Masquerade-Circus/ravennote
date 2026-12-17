@@ -64,7 +64,7 @@
   "release-it": {
     "hooks": { "before:bump": "npm run build" },
     "git": { "requireCleanWorkingDir": false },
-    "github": { "release": false },
+    "github": { "release": true },
     "gitlab": { "release": false },
     "npm": {
       "publish": true,
